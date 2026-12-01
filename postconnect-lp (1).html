@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポストコネクトサービス | Threadsの運用を、Claudeとの会話だけで。</title>
+<meta name="description" content="下書きづくり、投稿、予約、過去の投稿の振り返りまで。Claudeとの会話の中でThreadsの運用が完結する接続サービスです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F12}
+html{scroll-behavior:smooth}
+a{color:#C9A96E}a:hover{color:#E2C895}
+@media (max-width: 640px){h1{font-size:36px !important}h2{font-size:28px !important}}
+</style>
+</head>
+<body>
+<div style="background: #0E0F12; color: #ECE8DF; font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; min-height: 100vh">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 36px; height: 36px; border: 1px solid #C9A96E; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho B1', serif; color: #C9A96E; font-size: 16px">P</div>
+<span style="font-family: 'Shippori Mincho B1', serif; font-size: 18px; letter-spacing: 0.08em">ポストコネクトサービス</span>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px">
+<a href="#demo" style="color: #DAD5CA; text-decoration: none; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">デモ</a>
+<a href="#manual" style="color: #DAD5CA; text-decoration: none; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">使い方</a>
+<a href="#security" style="color: #DAD5CA; text-decoration: none; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">安全性</a>
+<a href="#manual" style="text-decoration: none; border: 1px solid #3A3528; padding: 10px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">接続方法</a>
+</nav>
+</header>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 24px; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E">THREADS × CLAUDE</p>
+<h1 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 700; font-size: 52px; line-height: 1.4; letter-spacing: 0.02em">Threadsの運用を、<br>Claudeとの会話だけで。</h1>
+<p style="margin: 32px 0 0; font-size: 17px; color: #BDB8AD; max-width: 520px">下書きづくり、投稿、予約、過去の投稿の振り返りまで。アプリを行き来する手間をなくして、発信の中身に向き合える時間を取り戻すための接続サービスです。</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#manual" style="background: #C9A96E; color: #14130F; text-decoration: none; font-weight: 700; padding: 16px 32px; border-radius: 999px; font-size: 15px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">接続方法を見る</a>
+<a href="#demo" style="color: #ECE8DF; text-decoration: none; padding: 16px 32px; border-radius: 999px; font-size: 15px; border: 1px solid #3A3D45; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">デモを見る</a>
+</div>
+<p style="margin: 24px 0 0; font-size: 13px; color: #8F8B82">受講生の方向けにご案内しているサービスです</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px; font-size: 14px; max-width: 85%">この文章を、明日の朝8時に投稿して</div>
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: 投稿を予約する」を使用しました</div>
+<div style="font-size: 14px; color: #DAD5CA">予約しました。12/02(水) 08:00（日本時間）に投稿されます。</div>
+<div style="border: 1px solid #3A3528; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<span style="color: #C9A96E; letter-spacing: 0.1em">予約内容</span>
+<span style="color: #DAD5CA">本文　朝の5分でできる、SNS運用の見直し方</span>
+<span style="color: #DAD5CA">日時　2026/12/02(水) 08:00</span>
+</div>
+</div>
+</section>
+
+<section id="demo" style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 112px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">DEMO</p>
+<h2 style="margin: 16px 0 12px; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">実際の操作イメージ</h2>
+<p style="margin: 0 0 32px; text-align: center; font-size: 15px; color: #BDB8AD">Claudeに話しかけてから、Threadsに届くまでの流れです</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px">
+<button type="button" class="tab" data-i="0" aria-pressed="false">投稿する</button>
+<button type="button" class="tab" data-i="1" aria-pressed="false">予約する</button>
+<button type="button" class="tab" data-i="2" aria-pressed="false">振り返る</button>
+</div>
+<div style="max-width: 760px; margin: 0 auto; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #22252B; font-size: 13px; color: #8F8B82">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3D45"></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3D45"></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3D45"></span>
+<span style="margin-left: 12px; color: #DAD5CA">Claude</span>
+<span style="margin-left: auto; color: #C9A96E">ポストコネクト 接続中</span>
+</div>
+<div style="padding: 28px; min-height: 520px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; font-size: 14px" aria-live="polite">
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px; max-width: 85%; min-height: 24px"><span data-text="userText"></span><div data-if="typing" style="display: none"><span style="color: #C9A96E">|</span></div></div>
+<div data-if="thinking" style="display: none"><div style="color: #8F8B82; font-size: 13px">考えています…</div></div>
+
+<div data-if="isPost" style="display: none">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div data-if="s2" style="display: none">
+<div style="color: #DAD5CA">下書きを作りました。この内容で投稿してよいですか。</div>
+<div style="border: 1px solid #2A2D34; border-radius: 14px; padding: 16px 18px; color: #BDB8AD; font-size: 13px">今日のセミナーで一番の気づきは、発信の前に「誰に届けるか」を決めておくこと。そこが決まると、言葉選びが一気に楽になります。</div>
+</div>
+<div data-if="approving" style="display: none">
+<div style="border: 1px solid #C9A96E; border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #17160F">
+<span style="color: #ECE8DF; font-size: 13px">「ポストコネクト」が Threads への投稿を実行しようとしています</span>
+<span style="display: flex; gap: 8px"><span style="border: 1px solid #3A3D45; border-radius: 999px; padding: 6px 16px; font-size: 13px; color: #BDB8AD">拒否</span><span style="background: #C9A96E; color: #14130F; border-radius: 999px; padding: 6px 16px; font-size: 13px; font-weight: 700">許可</span></span>
+</div>
+</div>
+<div data-if="s4" style="display: none">
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: Threads にテキストを投稿する」を使用しました</div>
+<div style="color: #DAD5CA">投稿しました。</div>
+<div style="background: #0E0F12; border: 1px solid #2A2D34; border-radius: 14px; padding: 16px 18px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; color: #8F8B82"><span style="color: #ECE8DF; font-weight: 700">your_account</span><span>たった今</span></div>
+<p style="margin: 8px 0 0; color: #DAD5CA">今日のセミナーで一番の気づきは、発信の前に「誰に届けるか」を決めておくこと。…</p>
+</div>
+</div>
+</div>
+</div>
+
+<div data-if="isSched" style="display: none">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div data-if="s2" style="display: none">
+<div style="color: #DAD5CA">この内容で予約してよいですか。</div>
+<div style="border: 1px solid #3A3528; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+<span style="color: #C9A96E; letter-spacing: 0.1em">予約内容</span>
+<span style="color: #DAD5CA">本文　朝の5分でできる、SNS運用の見直し方</span>
+<span style="color: #DAD5CA">日時　12/02(水) 08:00（日本時間）</span>
+</div>
+</div>
+<div data-if="s3" style="display: none"><div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px">OK</div></div>
+<div data-if="s4" style="display: none">
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: Threads への投稿を予約する」を使用しました</div>
+<div style="color: #DAD5CA">予約しました。12/02(水) 08:00 に自動で投稿されます。</div>
+</div>
+<div data-if="s5" style="display: none">
+<div style="display: flex; align-items: center; gap: 12px; color: #C9A96E; font-size: 12px; letter-spacing: 0.1em"><span style="flex: 1; height: 1px; background: #3A3528"></span>翌朝 8:00　PCを閉じていても<span style="flex: 1; height: 1px; background: #3A3528"></span></div>
+<div style="background: #0E0F12; border: 1px solid #2A2D34; border-radius: 14px; padding: 16px 18px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; color: #8F8B82"><span style="color: #ECE8DF; font-weight: 700">your_account</span><span>8:00</span></div>
+<p style="margin: 8px 0 0; color: #DAD5CA">朝の5分でできる、SNS運用の見直し方。…</p>
+</div>
+</div>
+</div>
+</div>
+
+<div data-if="isReview" style="display: none">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div data-if="s2" style="display: none">
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: 自分の最近の投稿を見る」を使用しました</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px; color: #DAD5CA">
+<tbody>
+<tr><td style="padding: 8px; border-bottom: 1px solid #22252B">12/01 07:30</td><td style="padding: 8px; border-bottom: 1px solid #22252B">テキスト</td><td style="padding: 8px; border-bottom: 1px solid #22252B">朝の5分でできる、SNS運用の見直し方</td></tr>
+<tr><td style="padding: 8px; border-bottom: 1px solid #22252B">11/30 20:10</td><td style="padding: 8px; border-bottom: 1px solid #22252B">画像</td><td style="padding: 8px; border-bottom: 1px solid #22252B">反応が伸びた投稿の共通点</td></tr>
+<tr><td style="padding: 8px; border-bottom: 1px solid #22252B">11/29 07:45</td><td style="padding: 8px; border-bottom: 1px solid #22252B">テキスト</td><td style="padding: 8px; border-bottom: 1px solid #22252B">AIで下書きを作るときのコツ</td></tr>
+<tr><td style="padding: 8px">11/28 08:00</td><td style="padding: 8px">動画</td><td style="padding: 8px">1分で分かる、予約投稿の使い方</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div data-if="s3" style="display: none">
+<div style="color: #DAD5CA">朝7〜8時台の投稿が多めです。画像と動画は少ないので、来週は朝の時間帯に画像の投稿を1本増やしてみるのがおすすめです。</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border-top: 1px solid #22252B; padding: 14px 20px; font-size: 13px; color: #6F6B63">Claude に話しかける</div>
+</div>
+<div style="max-width: 760px; margin: 20px auto 0">
+<div style="height: 2px; background: #22252B; border-radius: 2px; overflow: hidden"><div data-style="barStyle"></div></div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 15px; color: #ECE8DF"><span data-text="caption"></span></p>
+<p style="margin: 6px 0 0; text-align: center; font-size: 12px; color: #8F8B82">画面はイメージです。実際の表示はClaudeの画面によって少し異なります。</p>
+</div>
+</section>
+
+<section style="border-top: 1px solid #22252B; border-bottom: 1px solid #22252B; background: #121317">
+<div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">BEFORE ／ AFTER</p>
+<h2 style="margin: 16px 0 56px; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">毎日の小さな手間が、まとめて消えます</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 36px">
+<p style="margin: 0 0 20px; font-size: 14px; color: #8F8B82; letter-spacing: 0.1em">これまで</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; color: #BDB8AD; font-size: 15px">
+<li>Claudeで文章を作り、コピーしてThreadsアプリに貼り付け</li>
+<li>投稿したい時間にスマホを開いて、手動で投稿</li>
+<li>過去の投稿は、1件ずつスクロールして見返す</li>
+<li>次のネタは、毎回ゼロから考える</li>
+</ul>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; border: 1px solid #C9A96E; border-radius: 20px; padding: 36px; background: #17160F">
+<p style="margin: 0 0 20px; font-size: 14px; color: #C9A96E; letter-spacing: 0.1em">ポストコネクトなら</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; color: #ECE8DF; font-size: 15px">
+<li>「書いて」「投稿して」と頼むだけで、そのまま公開</li>
+<li>「明日の朝8時に」と伝えれば、時間どおりに自動投稿</li>
+<li>直近の投稿を一覧と表に整理して、ひと目で把握</li>
+<li>過去の投稿を踏まえた次の企画を、Claudeと一緒に</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px 40px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">FEATURES</p>
+<h2 style="margin: 16px 0 0; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">できること</h2>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 48px; color: #C9A96E; line-height: 1">01</p>
+<h3 style="margin: 20px 0 0; font-family: 'Shippori Mincho B1', serif; font-size: 30px; line-height: 1.5">書いたその場で、そのまま投稿へ</h3>
+<p style="margin: 20px 0 0; font-size: 15px; color: #BDB8AD">「今日のセミナーの感想を300文字で」と頼めば下書きが完成。気になる所を直してOKを出した瞬間に、Threadsへ投稿されます。コピペもアプリの切り替えも不要です。</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px; max-width: 85%">今日のセミナーの感想を、Threads向けに300文字でまとめて</div>
+<div style="color: #DAD5CA">下書きを作りました。この内容で投稿してよいですか。</div>
+<div style="border: 1px solid #2A2D34; border-radius: 14px; padding: 16px 18px; color: #BDB8AD; font-size: 13px">今日のセミナーで一番の気づきは、発信は量より「誰に届けるか」を先に決めること。…</div>
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px">OK</div>
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: Threads にテキストを投稿する」を使用しました</div>
+<div style="color: #DAD5CA">投稿しました。</div>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px; max-width: 85%">ポストコネクトで、「予約投稿のテストです」という文を、今から10分後に投稿するよう予約して</div>
+<div style="font-size: 12px; color: #8F8B82">「時計」を使用しました、「ポストコネクト」を使用しました</div>
+<div style="color: #DAD5CA">「予約投稿のテストです」を予約しました。今日 12/1(火) の15:43（日本時間）に投稿されます。</div>
+<div style="border: 1px solid #3A3528; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+<span style="color: #C9A96E; letter-spacing: 0.1em">予約内容</span>
+<span style="color: #DAD5CA">本文　予約投稿のテストです</span>
+<span style="color: #DAD5CA">投稿日時　2026/12/01(火) 15:43</span>
+<span style="color: #DAD5CA">予約ID　aB3xK9…</span>
+</div>
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px">予約の投稿を削除して</div>
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: 予約投稿を取り消す」を使用しました</div>
+<div style="color: #DAD5CA">予約を取り消しました。Threadsには投稿されず、予約していた本文も削除済みです。</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 48px; color: #C9A96E; line-height: 1">02</p>
+<h3 style="margin: 20px 0 0; font-family: 'Shippori Mincho B1', serif; font-size: 30px; line-height: 1.5">頼むだけで、時間どおりに自動投稿</h3>
+<p style="margin: 20px 0 0; font-size: 15px; color: #BDB8AD">「この文章を明日の朝8時に」と伝えれば予約完了。指定の時刻になると、サーバーが自動で投稿します。その時間にPCやスマホを開いておく必要はありません。</p>
+<p style="margin: 16px 0 0; font-size: 15px; color: #BDB8AD">1週間分をまとめて作って並べることも、予約の一覧確認や取り消しも、すべてチャットの中で。14日先まで、最大30件の予約に対応しています。</p>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 48px; color: #C9A96E; line-height: 1">03</p>
+<h3 style="margin: 20px 0 0; font-family: 'Shippori Mincho B1', serif; font-size: 30px; line-height: 1.5">過去の投稿が、一覧と表でひと目で</h3>
+<p style="margin: 20px 0 0; font-size: 15px; color: #BDB8AD">「最近の投稿を一覧にして」で、直近25件の日時、種類、冒頭の一文を整理。スプレッドシートにもまとめられるので、投稿の時間帯や種類の偏りがすぐに分かります。</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; padding: 24px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px">
+<thead>
+<tr style="color: #8F8B82; text-align: left">
+<th style="padding: 10px 8px; border-bottom: 1px solid #2A2D34; font-weight: 500">投稿日時</th>
+<th style="padding: 10px 8px; border-bottom: 1px solid #2A2D34; font-weight: 500">種類</th>
+<th style="padding: 10px 8px; border-bottom: 1px solid #2A2D34; font-weight: 500">冒頭</th>
+</tr>
+</thead>
+<tbody style="color: #DAD5CA">
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">12/01 07:30</td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B"><span style="background: #2A2D34; border-radius: 999px; padding: 2px 10px">テキスト</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">朝の5分でできる、SNS運用の見直し方</td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">11/30 20:10</td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B"><span style="background: #24324A; border-radius: 999px; padding: 2px 10px">画像</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">反応が伸びた投稿の共通点</td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">11/29 12:05</td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B"><span style="background: #2A2D34; border-radius: 999px; padding: 2px 10px">テキスト</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">AIで下書きを作るときのコツ</td></tr>
+<tr><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">11/28 08:00</td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B"><span style="background: #3B2E4A; border-radius: 999px; padding: 2px 10px">動画</span></td><td style="padding: 12px 8px; border-bottom: 1px solid #22252B">1分で分かる、予約投稿の使い方</td></tr>
+<tr><td style="padding: 12px 8px">11/27 21:40</td><td style="padding: 12px 8px"><span style="background: #4A3524; border-radius: 999px; padding: 2px 10px">カルーセル</span></td><td style="padding: 12px 8px">今月よく読まれた投稿まとめ</td></tr>
+</tbody>
+</table>
+<p style="margin: 16px 0 0; font-size: 12px; color: #8F8B82">表示はイメージです。実際にはあなたの投稿が並びます。</p>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap-reverse; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; background: #16181D; border: 1px solid #2A2D34; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="align-self: flex-end; background: #262931; border-radius: 16px; padding: 12px 18px; max-width: 85%">最近の投稿を見て、かぶらない次のネタを3つ提案して</div>
+<div style="font-size: 12px; color: #8F8B82">「ポストコネクト: 自分の最近の投稿を見る」を使用しました</div>
+<div style="color: #DAD5CA">直近はAIの使い方が中心なので、少し角度を変えた3案です。</div>
+<ol style="margin: 0; padding-left: 20px; color: #BDB8AD; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<li>投稿を続けて分かった、伸びる時間帯の傾向</li>
+<li>フォロワーから多かった質問への回答まとめ</li>
+<li>1週間分の投稿を30分で準備する段取り</li>
+</ol>
+<div style="border-top: 1px solid #2A2D34; padding-top: 14px; color: #DAD5CA">今日はあと48件投稿できます。</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 48px; color: #C9A96E; line-height: 1">04</p>
+<h3 style="margin: 20px 0 0; font-family: 'Shippori Mincho B1', serif; font-size: 30px; line-height: 1.5">自分の投稿をもとに、次の企画まで</h3>
+<p style="margin: 20px 0 0; font-size: 15px; color: #BDB8AD">Claudeが過去の投稿を読んだうえで、テーマのかぶりを避けた投稿ネタを提案。プロフィールの確認や、今日あと何件投稿できるかも、聞くだけで分かります。</p>
+</div>
+</section>
+
+<section style="border-top: 1px solid #22252B; background: #121317">
+<div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">HOW TO ASK</p>
+<h2 style="margin: 16px 0 48px; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">こう頼むだけ</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center">
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">今日の気づきを、Threads向けに200文字で書いて</span>
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">この文章を、明日の朝8時に投稿して</span>
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">来週の平日、毎朝7時半に1本ずつ予約したい</span>
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">予約中の投稿を一覧で見せて</span>
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">最近の投稿を表にまとめて、よく投稿している時間帯を教えて</span>
+<span style="border: 1px solid #2A2D34; border-radius: 999px; padding: 12px 22px; font-size: 14px; color: #DAD5CA">過去の投稿とかぶらない、次のネタを3つ提案して</span>
+</div>
+<p style="margin: 32px 0 0; text-align: center; font-size: 14px; color: #8F8B82">PCでも、スマホのClaudeアプリでも同じように使えます</p>
+</div>
+</section>
+
+<section id="manual" style="border-top: 1px solid #22252B; background: #121317">
+<div style="max-width: 1180px; margin: 0 auto; padding: 112px 24px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">MANUAL</p>
+<h2 style="margin: 16px 0 12px; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">使い方マニュアル</h2>
+<p style="margin: 0 0 56px; text-align: center; font-size: 15px; color: #BDB8AD">はじめての接続から、困ったときの対処まで</p>
+
+
+<h3 style="margin: 0 0 12px; font-family: 'Shippori Mincho B1', serif; font-size: 24px">接続のしかた</h3>
+<p style="margin: 0 0 28px; font-size: 14px; color: #BDB8AD">右の画面が、手順に合わせて自動で動きます。見たい手順の「画面で見る」を押すと、そこから再生できます。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; flex: 1 1 380px; min-width: 0">
+<li data-style="c1Style">
+<span style="font-family: 'Shippori Mincho B1', serif; font-size: 24px; color: #C9A96E; line-height: 1.4; flex: none">1</span>
+<div style="min-width: 0"><p style="margin: 0; font-weight: 700">招待を承認する</p><p style="margin: 6px 0 0; font-size: 14px; color: #BDB8AD">運営から案内があったら、Threadsの「設定」から「アカウント」、「ウェブサイトのアクセス許可」、「招待」の順に開き、ポストコネクトサービスの「承認」を押します。招待が見当たらないときは、数分待ってから再読み込みしてください。</p><div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button type="button" class="stab" data-i="0" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #3A3D45; background: transparent; color: #DAD5CA; font-size: 13px; cursor: pointer; font-family: inherit">画面で見る</button><div data-if="a1" style="display: none"><span style="font-size: 13px; color: #C9A96E">右の画面で再生中</span></div></div></div></li>
+<li data-style="c2Style">
+<span style="font-family: 'Shippori Mincho B1', serif; font-size: 24px; color: #C9A96E; line-height: 1.4; flex: none">2</span>
+<div style="min-width: 0"><p style="margin: 0; font-weight: 700">Claudeのプラグイン画面を開く</p><p style="margin: 6px 0 0; font-size: 14px; color: #BDB8AD">Claudeの左のメニューから「プラグイン」を開き、上の「コネクタ」を選びます。<a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a> からも開けます。</p><div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button type="button" class="stab" data-i="1" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #3A3D45; background: transparent; color: #DAD5CA; font-size: 13px; cursor: pointer; font-family: inherit">画面で見る</button><div data-if="a2" style="display: none"><span style="font-size: 13px; color: #C9A96E">右の画面で再生中</span></div></div></div></li>
+<li data-style="c3Style">
+<span style="font-family: 'Shippori Mincho B1', serif; font-size: 24px; color: #C9A96E; line-height: 1.4; flex: none">3</span>
+<div style="min-width: 0"><p style="margin: 0; font-weight: 700">カスタムコネクタを追加する</p><p style="margin: 6px 0 0; font-size: 14px; color: #BDB8AD">「追加」から「カスタムコネクタを追加」を選び、名前に「ポストコネクト」、URLに次の文字を入れて追加します。認証などの選択肢は「検出済み」と表示されたもののまま変えません。</p><p style="margin: 10px 0 0; font-family: monospace; font-size: 14px; background: #0E0F12; border: 1px solid #2A2D34; border-radius: 10px; padding: 10px 14px; overflow-x: auto; color: #ECE8DF">https://postconnect-jp.vercel.app/mcp</p><div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button type="button" class="stab" data-i="2" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #3A3D45; background: transparent; color: #DAD5CA; font-size: 13px; cursor: pointer; font-family: inherit">画面で見る</button><div data-if="a3" style="display: none"><span style="font-size: 13px; color: #C9A96E">右の画面で再生中</span></div></div></div></li>
+<li data-style="c4Style">
+<span style="font-family: 'Shippori Mincho B1', serif; font-size: 24px; color: #C9A96E; line-height: 1.4; flex: none">4</span>
+<div style="min-width: 0"><p style="margin: 0; font-weight: 700">連携して許可する</p><p style="margin: 6px 0 0; font-size: 14px; color: #BDB8AD">追加したコネクタの「連携」を押すと、Threadsのログイン画面が開きます。投稿したいアカウントで「許可」を押し、Claudeの画面に戻れば準備完了です。</p><div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button type="button" class="stab" data-i="3" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #3A3D45; background: transparent; color: #DAD5CA; font-size: 13px; cursor: pointer; font-family: inherit">画面で見る</button><div data-if="a4" style="display: none"><span style="font-size: 13px; color: #C9A96E">右の画面で再生中</span></div></div></div>
+
+</ol></li>
+</ol>
+<div style="flex: 1.3 1 460px; min-width: 0; position: sticky; top: 24px">
+<div style=" border: 1px solid #2A2D34; border-radius: 16px; overflow: hidden; background: #0E0F12">
+<div role="img" aria-label="接続手順の操作イメージ" style="position: relative; width: 100%; height: 0; padding-top: 62.5%; font-size: 12px; line-height: 1.4; overflow: hidden; font-family: 'Noto Sans JP', sans-serif">
+<div data-if="f.T1" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 30%; top: 14%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div><div style="position: absolute; left: 30%; top: 40%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div><div style="position: absolute; left: 30%; top: 66%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div></div></div>
+<div data-if="f.T1m" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 30%; top: 14%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div><div style="position: absolute; left: 30%; top: 40%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div><div style="position: absolute; left: 30%; top: 66%; width: 45%; height: 22%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px"></div><div style="position: absolute; left: 7%; top: 52%; width: 26%; height: 34%; box-sizing: border-box; background: #1C1C1C; border: 1px solid #333; border-radius: 12px"></div><div style="position: absolute; left: 9%; top: 55%; white-space: nowrap; color: #AAA">アクティビティ</div><div style="position: absolute; left: 8%; top: 62.5%; width: 24%; height: 7%; box-sizing: border-box; background: #2A2A2A; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #F5F5F5">設定</div><div style="position: absolute; left: 9%; top: 73%; white-space: nowrap; color: #AAA">ログアウト</div></div></div>
+<div data-if="f.T2" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 14%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #F5F5F5">設定</div><div style="position: absolute; left: 14%; top: 18%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">プライバシー</div><div style="position: absolute; left: 32%; top: 18%; width: 12%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">アカウント</div><div style="position: absolute; left: 46%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">ヘルプ</div><div style="position: absolute; left: 14%; top: 32%; width: 60%; height: 6%; box-sizing: border-box; background: #121212; border-radius: 6px"></div><div style="position: absolute; left: 14%; top: 42%; width: 60%; height: 6%; box-sizing: border-box; background: #121212; border-radius: 6px"></div><div style="position: absolute; left: 14%; top: 52%; width: 60%; height: 6%; box-sizing: border-box; background: #121212; border-radius: 6px"></div></div></div>
+<div data-if="f.T3" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 14%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #F5F5F5">設定</div><div style="position: absolute; left: 14%; top: 18%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">プライバシー</div><div style="position: absolute; left: 32%; top: 18%; width: 12%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #F5F5F5; border-bottom: 2px solid #F5F5F5; font-weight: 700">アカウント</div><div style="position: absolute; left: 46%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">ヘルプ</div><div style="position: absolute; left: 14%; top: 30%; width: 60%; height: 8%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid #222; color: #E5E5E5"><span>アカウントの公開範囲</span><span style="color: #777">›</span></div><div style="position: absolute; left: 14%; top: 41%; width: 60%; height: 8%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid #222; color: #E5E5E5; background: #1A1A1A; border-radius: 8px"><span>ウェブサイトのアクセス許可</span><span style="color: #777">›</span></div><div style="position: absolute; left: 14%; top: 52%; width: 60%; height: 8%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid #222; color: #E5E5E5"><span>ステータス</span><span style="color: #777">›</span></div><div style="position: absolute; left: 14%; top: 63%; width: 60%; height: 8%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid #222; color: #E5E5E5"><span>プロフィールを削除</span><span style="color: #777">›</span></div></div></div>
+<div data-if="f.T4" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 14%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #F5F5F5">ウェブサイトのアクセス許可</div><div style="position: absolute; left: 14%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #F5F5F5; border-bottom: 2px solid #F5F5F5; font-weight: 700">アクティブ</div><div style="position: absolute; left: 32%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">期限切れ</div><div style="position: absolute; left: 50%; top: 26%; width: 14%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">招待</div><div style="position: absolute; left: 14%; top: 40%; width: 76%; height: 14%; box-sizing: border-box; background: #121212; border-radius: 10px"></div></div></div>
+<div data-if="f.T5" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 14%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #F5F5F5">ウェブサイトのアクセス許可</div><div style="position: absolute; left: 14%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">アクティブ</div><div style="position: absolute; left: 32%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">期限切れ</div><div style="position: absolute; left: 50%; top: 26%; width: 14%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #F5F5F5; border-bottom: 2px solid #F5F5F5; font-weight: 700">招待</div><div style="position: absolute; left: 14%; top: 40%; width: 76%; height: 20%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px; padding: 9px 12px"><div style="color: #F5F5F5; font-weight: 700">ポストコネクトサービス</div><div style="color: #888; font-size: 10px; margin-top: 2px">Threadsテスターとして招待されています</div></div><div style="position: absolute; left: 76%; top: 46%; width: 12%; height: 8%; box-sizing: border-box; background: #F5F5F5; color: #0A0A0A; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">承認</div></div></div>
+<div data-if="f.T6" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 0%; top: 7%; width: 9%; height: 93%; box-sizing: border-box; background: #0A0A0A; border-right: 1px solid #222"></div><div style="position: absolute; left: 3%; top: 15%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 25%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 35%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 45%; width: 3%; height: 4.5%; box-sizing: border-box; background: #262626; border-radius: 6px"></div><div style="position: absolute; left: 3%; top: 83%; width: 3%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #E5E5E5; font-size: 16px">≡</div><div style="position: absolute; left: 14%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #F5F5F5">ウェブサイトのアクセス許可</div><div style="position: absolute; left: 14%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">アクティブ</div><div style="position: absolute; left: 32%; top: 26%; width: 18%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #888">期限切れ</div><div style="position: absolute; left: 50%; top: 26%; width: 14%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #F5F5F5; border-bottom: 2px solid #F5F5F5; font-weight: 700">招待</div><div style="position: absolute; left: 14%; top: 40%; width: 76%; height: 20%; box-sizing: border-box; background: #121212; border: 1px solid #222; border-radius: 10px; padding: 9px 12px"><div style="color: #F5F5F5; font-weight: 700">ポストコネクトサービス</div><div style="color: #888; font-size: 10px; margin-top: 2px">Threadsテスターとして招待されています</div></div><div style="position: absolute; left: 73%; top: 46%; width: 16%; height: 8%; box-sizing: border-box; color: #C9A96E; display: flex; align-items: center; justify-content: center; font-weight: 700">✓ 承認済み</div></div></div>
+<div data-if="f.C1" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 45%; top: 32%; white-space: nowrap; font-size: 16px; color: #ECE8DF; font-family: serif">今日は何をしましょう？</div><div style="position: absolute; left: 30%; top: 46%; width: 60%; height: 12%; box-sizing: border-box; border: 1px solid #3A3833; border-radius: 14px; background: #262522"></div></div></div>
+<div data-if="f.C2" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 18%; width: 8%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #ECE8DF; border: 1px solid #3A3833; border-radius: 8px">すべて</div><div style="position: absolute; left: 32%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">コネクタ</div><div style="position: absolute; left: 42%; top: 18%; width: 8%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">Skills</div><div style="position: absolute; left: 24%; top: 32%; width: 65%; height: 8%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 44%; width: 65%; height: 8%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 56%; width: 65%; height: 8%; box-sizing: border-box; background: #232220; border-radius: 8px"></div></div></div>
+<div data-if="f.C3" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 18%; width: 32%; height: 6%; box-sizing: border-box; border: 1px solid #3A3833; border-radius: 8px; color: #8A867D; display: flex; align-items: center; padding-left: 6px">検索</div><div style="position: absolute; left: 57%; top: 18%; width: 7%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">すべて</div><div style="position: absolute; left: 64%; top: 18%; width: 8%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #ECE8DF; border: 1px solid #3A3833; border-radius: 8px">コネクタ</div><div style="position: absolute; left: 72%; top: 18%; width: 6%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">Skills</div><div style="position: absolute; left: 79%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; background: #ECE8DF; color: #1F1E1B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">追加 ▾</div><div style="position: absolute; left: 24%; top: 30%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Google カレンダー</span></div><div style="position: absolute; left: 24%; top: 40%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Gmail</span></div><div style="position: absolute; left: 24%; top: 50%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Notion</span></div><div style="position: absolute; left: 24%; top: 60%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Vercel</span></div></div></div>
+<div data-if="f.C3m" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 18%; width: 32%; height: 6%; box-sizing: border-box; border: 1px solid #3A3833; border-radius: 8px; color: #8A867D; display: flex; align-items: center; padding-left: 6px">検索</div><div style="position: absolute; left: 57%; top: 18%; width: 7%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">すべて</div><div style="position: absolute; left: 64%; top: 18%; width: 8%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #ECE8DF; border: 1px solid #3A3833; border-radius: 8px">コネクタ</div><div style="position: absolute; left: 72%; top: 18%; width: 6%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">Skills</div><div style="position: absolute; left: 79%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; background: #ECE8DF; color: #1F1E1B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">追加 ▾</div><div style="position: absolute; left: 24%; top: 30%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Google カレンダー</span></div><div style="position: absolute; left: 24%; top: 40%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Gmail</span></div><div style="position: absolute; left: 24%; top: 50%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Notion</span></div><div style="position: absolute; left: 24%; top: 60%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Vercel</span></div><div style="position: absolute; left: 64%; top: 26%; width: 26%; height: 18%; box-sizing: border-box; background: #2A2925; border: 1px solid #3A3833; border-radius: 10px"></div><div style="position: absolute; left: 66%; top: 28%; white-space: nowrap; color: #8A867D">コネクタを探す</div><div style="position: absolute; left: 65%; top: 33%; width: 24%; height: 6%; box-sizing: border-box; background: #34322D; border-radius: 6px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">カスタムコネクタを追加</div></div></div>
+<div data-if="f.C4" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 10%; white-space: nowrap; font-size: 15px; font-weight: 700; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 18%; width: 32%; height: 6%; box-sizing: border-box; border: 1px solid #3A3833; border-radius: 8px; color: #8A867D; display: flex; align-items: center; padding-left: 6px">検索</div><div style="position: absolute; left: 57%; top: 18%; width: 7%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">すべて</div><div style="position: absolute; left: 64%; top: 18%; width: 8%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #ECE8DF; border: 1px solid #3A3833; border-radius: 8px">コネクタ</div><div style="position: absolute; left: 72%; top: 18%; width: 6%; height: 6%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #8A867D">Skills</div><div style="position: absolute; left: 79%; top: 18%; width: 10%; height: 6%; box-sizing: border-box; background: #ECE8DF; color: #1F1E1B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">追加 ▾</div><div style="position: absolute; left: 24%; top: 30%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Google カレンダー</span></div><div style="position: absolute; left: 24%; top: 40%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Gmail</span></div><div style="position: absolute; left: 24%; top: 50%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Notion</span></div><div style="position: absolute; left: 24%; top: 60%; width: 65%; height: 8%; box-sizing: border-box; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #2C2B27; color: #CFCBC2"><span style="width: 14px; height: 14px; border-radius: 6px; background: #3A3833"></span><span>Vercel</span></div><div style="position: absolute; left: 0%; top: 7%; width: 100%; height: 93%; box-sizing: border-box; background: rgba(0,0,0,0.55)"></div><div style="position: absolute; left: 25%; top: 11%; width: 54%; height: 84%; box-sizing: border-box; background: #262522; border: 1px solid #3A3833; border-radius: 14px"></div><div style="position: absolute; left: 28%; top: 14%; white-space: nowrap; font-size: 12px; font-weight: 700; color: #ECE8DF">カスタムコネクタを追加</div><div style="position: absolute; left: 28%; top: 22.5%; white-space: nowrap; color: #8A867D; font-size: 10px">名前</div><div style="position: absolute; left: 28%; top: 27%; width: 48%; height: 7%; box-sizing: border-box; border: 1px solid #4A4842; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF; overflow: hidden"><span data-text="nameVal"></span></div><div style="position: absolute; left: 28%; top: 35.5%; white-space: nowrap; color: #8A867D; font-size: 10px">URL</div><div style="position: absolute; left: 28%; top: 40%; width: 48%; height: 7%; box-sizing: border-box; border: 1px solid #4A4842; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF; font-size: 10px; overflow: hidden; white-space: nowrap"><span data-text="urlVal"></span></div><div style="position: absolute; left: 28%; top: 50%; white-space: nowrap; color: #8A867D; font-size: 10px">認証</div><div style="position: absolute; left: 28%; top: 55%; white-space: nowrap; color: #ECE8DF"><span style="color: #C9A96E">●</span> 今すぐサインイン <span style="border: 1px solid #4A4842; border-radius: 6px; padding: 0 4px; font-size: 10px; color: #8A867D">検出済み</span></div><div style="position: absolute; left: 28%; top: 63%; white-space: nowrap; color: #8A867D; font-size: 10px">OAuth クライアント</div><div style="position: absolute; left: 28%; top: 68%; white-space: nowrap; color: #ECE8DF"><span style="color: #C9A96E">●</span> Claude の公開アイデンティティを使用 <span style="border: 1px solid #4A4842; border-radius: 6px; padding: 0 4px; font-size: 10px; color: #8A867D">検出済み</span></div><div style="position: absolute; left: 50%; top: 82%; width: 12%; height: 7%; box-sizing: border-box; border: 1px solid #4A4842; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #CFCBC2">キャンセル</div><div style="position: absolute; left: 64%; top: 82%; width: 13%; height: 7%; box-sizing: border-box; background: #ECE8DF; color: #1F1E1B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">追加</div></div></div>
+<div data-if="f.C5" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 13%; white-space: nowrap; font-size: 16px; font-weight: 700; color: #ECE8DF">ポストコネクト</div><div style="position: absolute; left: 24%; top: 20.5%; white-space: nowrap; color: #8A867D; font-size: 10px">カスタムコネクタ · postconnect-jp.vercel.app</div><div style="position: absolute; left: 78%; top: 19%; width: 12%; height: 8%; box-sizing: border-box; background: #ECE8DF; color: #1F1E1B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">連携</div><div style="position: absolute; left: 24%; top: 32%; white-space: nowrap; color: #ECE8DF; border-bottom: 2px solid #ECE8DF">概要</div><div style="position: absolute; left: 31%; top: 32%; white-space: nowrap; color: #8A867D">権限</div><div style="position: absolute; left: 24%; top: 42%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 52%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 62%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div></div></div>
+<div data-if="f.TH" style="display: none"><div style="position: absolute; inset: 0; background: #050505"><div style="position: absolute; left: 30%; top: 14%; width: 40%; height: 80%; box-sizing: border-box; background: #101010; border: 1px solid #2A2A2A; border-radius: 16px"></div><div style="position: absolute; left: 33%; top: 19%; white-space: nowrap; font-size: 13px; font-weight: 700; color: #F5F5F5">ポストコネクトサービス</div><div style="position: absolute; left: 33%; top: 26%; width: 34%; height: 10%; box-sizing: border-box; color: #AAA; font-size: 10px; white-space: normal">があなたのThreadsアカウントへのアクセスをリクエストしています</div><div style="position: absolute; left: 33%; top: 42%; white-space: nowrap; color: #E5E5E5">・プロフィールと投稿の閲覧</div><div style="position: absolute; left: 33%; top: 50%; white-space: nowrap; color: #E5E5E5">・投稿の作成と公開</div><div style="position: absolute; left: 33%; top: 76%; width: 16%; height: 8%; box-sizing: border-box; border: 1px solid #333; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #CCC">キャンセル</div><div style="position: absolute; left: 53%; top: 76%; width: 16%; height: 8%; box-sizing: border-box; background: #F5F5F5; color: #0A0A0A; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700">許可</div></div></div>
+<div data-if="f.C6" style="display: none"><div style="position: absolute; inset: 0; background: #1F1E1B"><div style="position: absolute; left: 0%; top: 7%; width: 20%; height: 93%; box-sizing: border-box; background: #181715; border-right: 1px solid #2C2B27"></div><div style="position: absolute; left: 2.5%; top: 11%; white-space: nowrap; color: #CFCBC2">新規作成</div><div style="position: absolute; left: 2.5%; top: 17%; white-space: nowrap; color: #CFCBC2">検索</div><div style="position: absolute; left: 2.5%; top: 23%; white-space: nowrap; color: #CFCBC2">プロジェクト</div><div style="position: absolute; left: 2.5%; top: 29%; white-space: nowrap; color: #CFCBC2">Artifacts</div><div style="position: absolute; left: 2.5%; top: 35%; white-space: nowrap; color: #CFCBC2">スケジュール済みタスク</div><div style="position: absolute; left: 2.5%; top: 41%; white-space: nowrap; color: #CFCBC2">Design</div><div style="position: absolute; left: 1.5%; top: 45%; width: 17%; height: 7%; box-sizing: border-box; background: #2A2925; border-radius: 8px; display: flex; align-items: center; padding-left: 6px; color: #ECE8DF">プラグイン</div><div style="position: absolute; left: 24%; top: 13%; white-space: nowrap; font-size: 16px; font-weight: 700; color: #ECE8DF">ポストコネクト</div><div style="position: absolute; left: 24%; top: 20.5%; white-space: nowrap; color: #8A867D; font-size: 10px">カスタムコネクタ · postconnect-jp.vercel.app</div><div style="position: absolute; left: 76%; top: 19%; width: 14%; height: 8%; box-sizing: border-box; border: 1px solid #C9A96E; color: #C9A96E; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700">✓ 追加済み</div><div style="position: absolute; left: 24%; top: 32%; white-space: nowrap; color: #ECE8DF; border-bottom: 2px solid #ECE8DF">概要</div><div style="position: absolute; left: 31%; top: 32%; white-space: nowrap; color: #8A867D">権限</div><div style="position: absolute; left: 24%; top: 42%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 52%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div><div style="position: absolute; left: 24%; top: 62%; width: 65%; height: 7%; box-sizing: border-box; background: #232220; border-radius: 8px"></div></div></div>
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 7%; background: #2A2D34; display: flex; align-items: center; gap: 5px; padding-left: 10px; box-sizing: border-box; z-index: 4">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #4A4D55"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #4A4D55"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #4A4D55"></span>
+<span style="margin-left: 12px; background: #1A1C21; border-radius: 6px; padding: 2px 12px; color: #BDB8AD; font-size: 10px"><span data-text="site"></span></span>
+</div>
+<div data-style="rippleStyle"></div>
+<svg viewBox="0 0 24 24" data-style="cursorStyle" aria-hidden="true"><path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 13.5 L19 13.5 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+<div style="margin: 16px 0 0">
+<div style="height: 2px; background: #22252B; border-radius: 2px; overflow: hidden"><div data-style="setupBarStyle"></div></div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 15px; color: #ECE8DF"><span data-text="setupCaption"></span></p>
+<p style="margin: 6px 0 0; text-align: center; font-size: 12px; color: #8F8B82">分かりやすくするための再現イメージです。実際の画面とはデザインや配置が少し異なります。</p>
+</div>
+</div>
+</div>
+
+<h3 style="margin: 64px 0 24px; font-family: 'Shippori Mincho B1', serif; font-size: 24px">使うときのルール</h3>
+<div style="border: 1px solid #2A2D34; border-radius: 16px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px">
+<tbody>
+<tr><th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #22252B; color: #C9A96E; font-weight: 500; width: 34%">投稿できる文字数</th><td style="padding: 16px 20px; border-bottom: 1px solid #22252B; color: #DAD5CA">1件500文字まで（テキスト投稿）</td></tr>
+<tr><th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #22252B; color: #C9A96E; font-weight: 500">投稿の上限</th><td style="padding: 16px 20px; border-bottom: 1px solid #22252B; color: #DAD5CA">1時間に10件、1日に50件まで。予約投稿もこの件数に含まれます</td></tr>
+<tr><th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #22252B; color: #C9A96E; font-weight: 500">予約できる範囲</th><td style="padding: 16px 20px; border-bottom: 1px solid #22252B; color: #DAD5CA">今から1分後から14日先まで、予約中は最大30件</td></tr>
+<tr><th style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #22252B; color: #C9A96E; font-weight: 500">予約投稿のタイミング</th><td style="padding: 16px 20px; border-bottom: 1px solid #22252B; color: #DAD5CA">5分ごとの確認で投稿するため、指定時刻から数分遅れることがあります</td></tr>
+<tr><th style="text-align: left; padding: 16px 20px; color: #C9A96E; font-weight: 500">使える場所</th><td style="padding: 16px 20px; color: #DAD5CA">ブラウザ版、デスクトップアプリ、スマホアプリのClaude</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 style="margin: 64px 0 24px; font-family: 'Shippori Mincho B1', serif; font-size: 24px">困ったときは</h3>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details style="border: 1px solid #2A2D34; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 700">「The user has not accepted the invite to test the app」と表示される</summary><p style="margin: 12px 0 0; font-size: 14px; color: #BDB8AD">手順1の招待の承認がまだ済んでいません。Threadsの「ウェブサイトのアクセス許可」の「招待」を確認してください。</p></details>
+<details style="border: 1px solid #2A2D34; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 700">「再連携してください」と表示される</summary><p style="margin: 12px 0 0; font-size: 14px; color: #BDB8AD">Claudeの「プラグイン」から「コネクタ」を開き、ポストコネクトの「連携」をもう一度押してください。</p></details>
+<details style="border: 1px solid #2A2D34; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 700">カスタムコネクタを追加できない</summary><p style="margin: 12px 0 0; font-size: 14px; color: #BDB8AD">Claudeの無料プランで追加できるカスタムコネクタは1つまでです。ほかのカスタムコネクタを外してからお試しください。</p></details>
+<details style="border: 1px solid #2A2D34; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 700">予約の道具が見つからないと言われる</summary><p style="margin: 12px 0 0; font-size: 14px; color: #BDB8AD">新しいチャットを開き直してください。それでも出ない場合は、コネクタ画面でポストコネクトを一度切断し、もう一度連携してください。</p></details>
+<details style="border: 1px solid #2A2D34; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 700">連携をやめたい</summary><p style="margin: 12px 0 0; font-size: 14px; color: #BDB8AD">ふだんはClaudeのコネクタ画面からポストコネクトを削除してください。Threadsの「ウェブサイトのアクセス許可」から削除すると、保存されたデータもすべて消えます。その場合は招待の承認も外れるため、また使うときは運営に招待をお願いしてください。</p></details>
+</div>
+<p style="margin: 32px 0 0; font-size: 14px; color: #8F8B82; text-align: center">解決しないときは <a href="mailto:reoapps.support@gmail.com">reoapps.support@gmail.com</a> までお問い合わせください。<br><a href="https://postconnect-jp.vercel.app">マニュアルを単独のページで開く</a></p>
+</div>
+</section>
+
+<section id="security" style="max-width: 1120px; margin: 0 auto; padding: 112px 24px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #C9A96E; text-align: center">SECURITY</p>
+<h2 style="margin: 16px 0 12px; font-family: 'Shippori Mincho B1', serif; font-size: 36px; line-height: 1.5; text-align: center">安全への取り組みと、確認してきたこと</h2>
+<p style="margin: 0 auto 56px; text-align: center; font-size: 15px; color: #BDB8AD; max-width: 680px">大切なアカウントを預かるサービスとして、公開前と運用中に次の対策と確認を重ねています。</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">鍵とデータの守り方</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>Threadsに投稿するための鍵（アクセストークン）は、AES-256-GCMで暗号化して保管</li>
+<li>Claudeに渡すのは、このサービス専用の別の鍵だけ。データベースには元に戻せない形でのみ保存</li>
+<li>投稿した本文は保存しません。予約の本文は暗号化して保管し、投稿や取り消しが済んだ時点で削除</li>
+<li>データの保存先は、米国のクラウドサービス（Vercel、Neon）</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">不正な連携を防ぐ仕組み</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>ログインはThreadsの公式画面で、標準的な認証方式（OAuth、PKCE）を採用</li>
+<li>ログイン後の戻り先をClaudeの公式サイトだけに限定し、偽サイト経由の連携を防止</li>
+<li>Metaから届く連携解除やデータ削除の通知は、署名を確認してから処理</li>
+<li>ほかの利用者の投稿や予約には、仕組み上アクセスできない作り</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">秘密の値を表に出さない</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>Claudeに返す結果、エラー表示、記録（ログ）のすべてから、鍵などの秘密の値を取り除いてから出力</li>
+<li>テスト運用中に、運営者の手元で使っていた別のツールで鍵がチャットに表示される問題を確認。そのツールを撤去し、該当の鍵を無効化したうえで、この仕組みを追加</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">使いすぎや乱用を防ぐ</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>投稿は1時間10件、1日50件まで。予約中は30件まで</li>
+<li>二重投稿を防ぐため、途中で止まった予約は自動で送り直さない</li>
+<li>アクセス回数の制限と、通信の暗号化（HTTPS）を常に適用</li>
+<li>利用者の情報をのぞける管理画面は、あえて設けていません</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">運営側の管理</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>運営に使うすべてのアカウント（開発、公開、Meta、メール）に二段階認証を設定</li>
+<li>サービスの鍵は、パスワード管理の仕組みで保管</li>
+<li>プログラムのコードは非公開で管理</li>
+<li>使っている部品に危ない更新がないか、毎週自動でチェック</li>
+</ul>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; border: 1px solid #2A2D34; border-radius: 20px; padding: 32px">
+<h3 style="margin: 0; font-size: 18px">動作の確認</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 8px">
+<li>109件の自動テストを、変更のたびに実行して確認</li>
+<li>鍵が結果やログに出ないこと、偽サイトへの戻りを拒否すること、二重投稿しないこと、ほかの人の予約に触れないことなどを検証</li>
+<li>実際のアカウントで、接続、投稿、予約、取り消しまでを確認済み</li>
+</ul>
+</div>
+</div>
+
+<div style="margin-top: 40px; border: 1px solid #C9A96E; border-radius: 20px; padding: 36px; background: #17160F">
+<h3 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 22px; color: #E2C895">どのくらい安全か</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 15px; color: #ECE8DF; display: flex; flex-direction: column; gap: 10px">
+<li>個人で運営する小規模なサービスとして、一般的に求められる対策は一通り実施しています。</li>
+<li>一方で、専門の第三者機関によるセキュリティ診断は、まだ受けていません。</li>
+<li>現在はMetaの審査前のため、運営が招待した方だけが使える、限定公開の状態です。</li>
+</ul>
+</div>
+
+<div style="margin-top: 24px; border: 1px solid #2A2D34; border-radius: 20px; padding: 36px">
+<h3 style="margin: 0; font-size: 18px">ご利用にあたっての注意</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 14px; color: #BDB8AD; display: flex; flex-direction: column; gap: 10px">
+<li>どれだけ対策をしても、安全を100%保証することはできません。ご理解のうえでご利用ください。</li>
+<li>投稿や予約の内容の責任は、利用者ご本人にあります。実行の前に、本文と日時を必ず確認してください。</li>
+<li>Threads、Meta、Claude、サーバーの障害や仕様変更により、投稿や予約が遅れたり、実行されなかったりする場合があります。大切な告知は、投稿されたかをご自身でも確認してください。</li>
+<li>Claudeとの会話の画面を人に共有するときは、個人的な内容が写っていないか確認してください。</li>
+<li>心当たりのない投稿など不審な動きに気づいたら、すぐにThreadsの「ウェブサイトのアクセス許可」から連携を解除し、お問い合わせください。</li>
+<li>サービスの内容は、予告なく変更や終了をする場合があります。詳しくは<a href="https://postconnect-jp.vercel.app/privacy">プライバシーポリシー</a>と<a href="https://postconnect-jp.vercel.app/terms">利用規約</a>をご確認ください。</li>
+</ul>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 128px 24px; text-align: center">
+<h2 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-size: 40px; line-height: 1.6">発信の手間を減らして、<br>考える時間を増やす。</h2>
+<p style="margin: 24px auto 0; font-size: 16px; color: #BDB8AD; max-width: 560px">投稿の作業はClaudeに任せて、あなたは「何を届けるか」に集中を。準備は数分で終わります。</p>
+<div style="margin-top: 40px; display: flex; justify-content: center">
+<a href="#manual" style="background: #C9A96E; color: #14130F; text-decoration: none; font-weight: 700; padding: 18px 40px; border-radius: 999px; font-size: 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">使い方マニュアルを見る</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #22252B">
+<div style="max-width: 1120px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 13px; color: #8F8B82">
+<span>ポストコネクトサービス</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="https://postconnect-jp.vercel.app/privacy">プライバシーポリシー</a>
+<a href="https://postconnect-jp.vercel.app/terms">利用規約</a>
+<a href="mailto:reoapps.support@gmail.com">お問い合わせ</a>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+var SCENES = [
+  { label: '投稿する', text: '今日のセミナーの感想を、Threads向けに200文字でまとめて', steps: [0, 1000, 2000, 1800, 3000],
+    caps: ['話しかけるだけで、依頼は完了', 'Claudeが下書きを作成中', '下書きを確認して、気になる所は直せます', '投稿の前に、必ず許可を確認', '許可ひとつで、Threadsに投稿完了'] },
+  { label: '予約する', text: 'この文章を、明日の朝8時に投稿して', steps: [0, 1000, 2000, 1100, 1900, 3200],
+    caps: ['日時を伝えて予約を依頼', 'Claudeが内容を整理中', '本文と日時を、予約の前に確認', 'OKを出すだけ', '予約完了。あとは待つだけ', '指定の時刻に、自動で投稿'] },
+  { label: '振り返る', text: '最近の投稿を表にまとめて、傾向を教えて', steps: [0, 1000, 2400, 3400],
+    caps: ['振り返りもチャットで依頼', 'Claudeが投稿を読み込み中', '直近の投稿を表に整理', '傾向と次の一手まで提案'] }
+];
+function demoAdvance(d) {
+  var scene = SCENES[d.sc];
+  if (d.step === 0) {
+    if (d.typed < scene.text.length) return { sc: d.sc, step: 0, typed: d.typed + 1, elapsed: 0 };
+    if (d.elapsed + 50 >= 700) return { sc: d.sc, step: 1, typed: d.typed, elapsed: 0 };
+    return { sc: d.sc, step: 0, typed: d.typed, elapsed: d.elapsed + 50 };
+  }
+  if (d.elapsed + 50 < scene.steps[d.step]) return { sc: d.sc, step: d.step, typed: d.typed, elapsed: d.elapsed + 50 };
+  if (d.step < scene.steps.length - 1) return { sc: d.sc, step: d.step + 1, typed: d.typed, elapsed: 0 };
+  return { sc: (d.sc + 1) % SCENES.length, step: 0, typed: 0, elapsed: 0 };
+}
+function demoView(d) {
+  var scene = SCENES[d.sc], step = d.step, sc = d.sc;
+  return {
+    isPost: sc === 0, isSched: sc === 1, isReview: sc === 2,
+    userText: scene.text.slice(0, d.typed),
+    typing: step === 0, thinking: step === 1,
+    s2: step >= 2, s3: step >= 3, s4: step >= 4, s5: step >= 5,
+    approving: sc === 0 && step === 3,
+    caption: scene.caps[step],
+    barStyle: 'height: 2px; background: #C9A96E; transition: width 0.4s; width: ' + Math.round(((step + 1) / scene.steps.length) * 100) + '%'
+  };
+}
+function tabStyle(on) {
+  return 'min-height: 44px; padding: 10px 22px; border-radius: 999px; font-size: 14px; cursor: pointer; font-family: inherit; ' +
+    (on ? 'background: #C9A96E; color: #14130F; border: 1px solid #C9A96E; font-weight: 700' : 'background: transparent; color: #DAD5CA; border: 1px solid #3A3D45');
+}
+var SETUP = [
+  { label: '1 招待を承認', items: [
+    { f: 'T1', c: [4.5, 86], cap: 'Threadsを開き、左下の「≡」をクリック' },
+    { f: 'T1m', c: [20, 66], cap: 'メニューから「設定」を選ぶ' },
+    { f: 'T2', c: [38, 21], cap: '「アカウント」を開く' },
+    { f: 'T3', c: [32, 45], cap: '「ウェブサイトのアクセス許可」を開く' },
+    { f: 'T4', c: [57, 29], cap: '「招待」タブを開く' },
+    { f: 'T5', c: [82, 50], cap: 'ポストコネクトサービスの「承認」を押す' },
+    { f: 'T6', hold: true, cap: '承認が完了。招待の手順はここまで' } ] },
+  { label: '2 コネクタ画面を開く', items: [
+    { f: 'C1', c: [10, 48.5], cap: 'Claudeを開き、左のメニューの「プラグイン」をクリック' },
+    { f: 'C2', c: [37, 21], cap: '上の「コネクタ」を選ぶ' },
+    { f: 'C3', c: [84, 21], hold: true, cap: 'コネクタの一覧が表示されます（claude.ai/customize/connectors からも開けます）' } ] },
+  { label: '3 カスタムコネクタを追加', items: [
+    { f: 'C3', c: [84, 21], cap: '右上の「追加」をクリック' },
+    { f: 'C3m', c: [77, 36], cap: '「カスタムコネクタを追加」を選ぶ' },
+    { f: 'C4', c: [50, 31], type: 'name', text: 'ポストコネクト', cap: '名前に「ポストコネクト」と入力' },
+    { f: 'C4', c: [50, 44], type: 'url', text: 'https://postconnect-jp.vercel.app/mcp', cap: 'URLを入力' },
+    { f: 'C4', c: [70.5, 85.5], cap: '選択肢は「検出済み」のまま、「追加」を押す' },
+    { f: 'C5', hold: true, cap: 'ポストコネクトが追加されました' } ] },
+  { label: '4 連携して許可', items: [
+    { f: 'C5', c: [84, 23], cap: '追加したコネクタの「連携」を押す' },
+    { f: 'TH', c: [61, 80], cap: 'Threadsの画面で内容を確認し、「許可」を押す' },
+    { f: 'C6', hold: true, cap: '連携完了。あとはチャットで頼むだけです' } ] }
+];
+var FRAMES = ['T1', 'T1m', 'T2', 'T3', 'T4', 'T5', 'T6', 'C1', 'C2', 'C3', 'C3m', 'C4', 'C5', 'TH', 'C6'];
+function setupDur(it) {
+  if (it.hold) return 3000;
+  if (it.type) return 900 + it.text.length * 70 + 900;
+  return 1700;
+}
+function setupAdvance(st) {
+  var step = SETUP[st.s], it = step.items[st.i], el = st.el + 50;
+  if (el < setupDur(it)) return { s: st.s, i: st.i, el: el };
+  if (st.i < step.items.length - 1) return { s: st.s, i: st.i + 1, el: 0 };
+  return { s: (st.s + 1) % SETUP.length, i: 0, el: 0 };
+}
+function setupView(st) {
+  var step = SETUP[st.s], it = step.items[st.i];
+  var c = [50, 50];
+  for (var k = 0; k <= st.i; k++) { if (step.items[k].c) c = step.items[k].c; }
+  if (st.i === 0 && !it.c) c = [50, 50];
+  var dur = setupDur(it), clickAt = dur - 550;
+  var typed = {};
+  ['name', 'url'].forEach(function (key) {
+    var idx = -1, full = '';
+    step.items.forEach(function (x, j) { if (x.type === key) { idx = j; full = x.text; } });
+    if (idx < 0 || st.i < idx) typed[key] = '';
+    else if (st.i > idx) typed[key] = full;
+    else typed[key] = full.slice(0, Math.max(0, Math.floor((st.el - 900) / 70)));
+  });
+  var f = {};
+  FRAMES.forEach(function (n) { f[n] = it.f === n; });
+  var pos = 'left: ' + c[0] + '%; top: ' + c[1] + '%; ';
+  return {
+    f: f,
+    site: it.f.charAt(0) === 'T' ? 'threads.com' : 'claude.ai',
+    cursorStyle: 'position: absolute; ' + pos + 'width: 22px; height: 22px; transition: left 0.6s ease, top 0.6s ease; pointer-events: none; z-index: 6',
+    rippleStyle: 'position: absolute; ' + pos + 'width: 40px; height: 40px; border-radius: 50%; border: 2px solid #C9A96E; transform: translate(-50%, -50%); pointer-events: none; z-index: 5; opacity: ' +
+      (it.c && !it.hold && st.el >= clickAt && st.el < clickAt + 450 ? '1' : '0') + '; transition: opacity 0.15s',
+    setupCaption: it.cap,
+    setupBarStyle: 'height: 2px; background: #C9A96E; transition: width 0.4s; width: ' + Math.round(((st.i + 1) / step.items.length) * 100) + '%',
+    nameVal: typed.name,
+    urlVal: typed.url
+  };
+}
+function cardVals(active, pick) {
+  var o = {};
+  for (var n = 1; n <= 4; n++) {
+    var on = active === n - 1;
+    o['c' + n + 'Style'] = 'display: flex; gap: 20px; border-radius: 16px; padding: 24px; transition: border-color 0.3s, background 0.3s; ' +
+      (on ? 'border: 1px solid #C9A96E; background: #17160F' : 'border: 1px solid #2A2D34; background: transparent');
+    o['a' + n] = on;
+    o['p' + n] = (function (i) { return function () { pick(i); }; })(n - 1);
+  }
+  return o;
+}
+  var d = { sc: 0, step: 0, typed: 0, elapsed: 0 }, u = { s: 0, i: 0, el: 0 };
+  var ifs = document.querySelectorAll('[data-if]'), texts = document.querySelectorAll('[data-text]'), styles = document.querySelectorAll('[data-style]');
+  var tabs = document.querySelectorAll('.tab'), stabs = document.querySelectorAll('.stab');
+  function get(o, path) { return path.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function render() {
+    var v = Object.assign({}, demoView(d), setupView(u), cardVals(u.s, function () {}));
+    ifs.forEach(function (el) { el.style.display = get(v, el.getAttribute('data-if')) ? 'contents' : 'none'; });
+    texts.forEach(function (el) { var t = get(v, el.getAttribute('data-text')); if (el.textContent !== t) el.textContent = t == null ? '' : t; });
+    styles.forEach(function (el) { var t = get(v, el.getAttribute('data-style')); if (el.getAttribute('style') !== t) el.setAttribute('style', t); });
+    tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === d.sc ? 'true' : 'false'); b.setAttribute('style', tabStyle(i === d.sc)); });
+  }
+  tabs.forEach(function (b, i) { b.addEventListener('click', function () { d = { sc: i, step: 0, typed: 0, elapsed: 0 }; render(); }); });
+  stabs.forEach(function (b, i) { b.addEventListener('click', function () { u = { s: i, i: 0, el: 0 }; render(); }); });
+  render();
+  setInterval(function () { d = demoAdvance(d); u = setupAdvance(u); render(); }, 50);
+})();
+</script>
+</body>
+</html>
